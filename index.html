@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casinha de Periquita | Catálogo Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho Fixo -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="brand">
+        <img src="img/logo.png" alt="Casinha de Periquita" class="brand-logo" onerror="this.style.display='none'">
+        <div>
+          <h1 class="brand-title">Casinha de Periquita</h1>
+          <span class="brand-subtitle">Moda Íntima & Conforto</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-guia" id="btnAbrirMedidas" type="button">📏 Guia de Medidas</button>
+        <button class="btn-sacola" id="btnAbrirSacola" type="button" aria-label="Abrir sacola">
+          🛍️ <span class="sacola-texto">Sacola</span>
+          <span class="badge-contador" id="contadorSacola">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Busca -->
+    <div class="container search-bar-wrapper">
+      <input type="search" id="campoBusca" class="search-input" placeholder="Buscar por nome ou código (ex: Nanda, Baby Doll, 17)...">
+    </div>
+  </header>
+
+  <!-- Banner Institucional -->
+  <section class="hero">
+    <div class="container">
+      <h2>Escolha suas peças favoritas</h2>
+      <p>Selecione os tamanhos disponíveis, monte sua sacola e envie seu pedido direto pelo nosso WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- Barra de Filtros -->
+  <section class="filtros-section">
+    <div class="container">
+      <div class="categorias-tabs" id="containerCategorias">
+        <button class="tab-btn active" data-categoria="TODOS">Todos</button>
+        <!-- Categorias geradas dinamicamente via JS a partir da coluna TIPO -->
+      </div>
+
+      <div class="filtros-extras">
+        <div class="filtro-tamanho">
+          <span>Tamanho:</span>
+          <button class="size-filter-btn active" data-tamanho="TODOS">Todos</button>
+          <button class="size-filter-btn" data-tamanho="P">P</button>
+          <button class="size-filter-btn" data-tamanho="M">M</button>
+          <button class="size-filter-btn" data-tamanho="G">G</button>
+          <button class="size-filter-btn" data-tamanho="GG">GG</button>
+          <button class="size-filter-btn" data-tamanho="U">U</button>
+        </div>
+
+        <label class="checkbox-disponiveis">
+          <input type="checkbox" id="chkApenasDisponiveis">
+          Ocultar esgotados
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vitrine de Produtos -->
+  <main class="container main-content">
+    <div id="statusCarregamento" class="status-msg">
+      <div class="spinner"></div>
+      <p>Carregando catálogo atualizado do estoque...</p>
+    </div>
+
+    <div class="produtos-grid" id="gridProdutos">
+      <!-- Cards inseridos via JavaScript -->
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <strong>Casinha de Periquita</strong>
+        <p>Atendimento via WhatsApp: (21) 97139-8140</p>
+      </div>
+      <p class="aviso-troca">* Por questões de higiene e segurança, peças íntimas não possuem troca, exceto em caso de defeito de fabricação.</p>
+    </div>
+  </footer>
+
+  <!-- Modal de Detalhes / Escolha de Tamanho -->
+  <div class="modal-overlay" id="modalProduto">
+    <div class="modal-card">
+      <button class="modal-close" id="fecharModalProduto">&times;</button>
+      <div class="modal-produto-body" id="conteudoModalProduto">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Guia de Medidas -->
+  <div class="modal-overlay" id="modalMedidas">
+    <div class="modal-card">
+      <button class="modal-close" id="fecharModalMedidas">&times;</button>
+      <h3>📏 Tabela de Medidas Referência</h3>
+      <p class="modal-desc">Utilize uma fita métrica para conferir suas medidas em centímetros:</p>
+      <table class="tabela-medidas">
+        <thead>
+          <tr>
+            <th>Tamanho</th>
+            <th>Manequim</th>
+            <th>Busto (cm)</th>
+            <th>Tórax (cm)</th>
+            <th>Quadril (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>P</strong></td><td>38 - 40</td><td>82 - 86</td><td>68 - 72</td><td>90 - 94</td></tr>
+          <tr><td><strong>M</strong></td><td>42</td><td>87 - 91</td><td>73 - 77</td><td>95 - 99</td></tr>
+          <tr><td><strong>G</strong></td><td>44</td><td>92 - 96</td><td>78 - 82</td><td>100 - 104</td></tr>
+          <tr><td><strong>GG</strong></td><td>46</td><td>97 - 102</td><td>83 - 88</td><td>105 - 110</td></tr>
+          <tr><td><strong>U</strong></td><td>38 ao 44</td><td colspan="3">Modelagem anatômica com elasticidade adaptável</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Gaveta Lateral da Sacola -->
+  <div class="drawer-overlay" id="overlaySacola"></div>
+  <aside class="sacola-drawer" id="drawerSacola">
+    <div class="sacola-header">
+      <h3>🛍️ Minha Sacola</h3>
+      <button class="modal-close" id="fecharSacola">&times;</button>
+    </div>
+
+    <div class="sacola-itens" id="listaItensSacola">
+      <!-- Itens adicionados via JS -->
+    </div>
+
+    <div class="sacola-footer" id="rodapeSacola">
+      <div class="sacola-resumo">
+        <span>Total Estimado:</span>
+        <strong id="valorTotalSacola">R$ 0,00</strong>
+      </div>
+
+      <form id="formPedido" class="form-pedido">
+        <input type="text" id="clienteNome" placeholder="Seu nome completo *" required>
+        
+        <select id="formaEntrega" required>
+          <option value="">Como deseja receber? *</option>
+          <option value="Retirada no local">Retirada no local</option>
+          <option value="Entrega (combinar taxa)">Entrega (combinar taxa no WhatsApp)</option>
+        </select>
+
+        <select id="formaPagamento" required>
+          <option value="">Forma de pagamento preferida *</option>
+          <option value="Pix">Pix</option>
+          <option value="Dinheiro">Dinheiro</option>
+          <option value="Cartão de Crédito (até 5x)">Cartão de Crédito (até 5x)</option>
+          <option value="Cartão de Débito">Cartão de Débito</option>
+        </select>
+
+        <button type="submit" class="btn-whatsapp">
+          Enviar Pedido no WhatsApp
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
